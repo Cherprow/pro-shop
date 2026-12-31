@@ -7,7 +7,6 @@
   <link rel="preconnect" href="https://googleapis.com">
   <link rel="preconnect" href="https://gstatic.com" crossorigin>
   <link href="https://googleapis.com" rel="stylesheet">
-  <script src="https://unpkg.com"></script>
   <style>
     :root {
       --bg-gradient: linear-gradient(160deg, #e0f2fe 0%, #fce7f3 48%, #fef3c7 100%);
@@ -108,85 +107,61 @@
   <script>
     const STORE_CONFIG = {
       BANNER_IMAGE: "banner.png",
-      SHEET_CSV_URL: "", // วางลิงก์ .csv จาก Google Sheets (หากมี)
-      TRACKER_URL: ""    // วางลิงก์ Web App URL จาก Google Apps Script เพื่อเก็บสถิติเข้า Dashboard
+      SHEET_CSV_URL: ""
+    };
+
+    const SVG_ICONS = {
+      tiktok: `<svg viewBox="0 0 24 24" width="26" height="26" fill="#000"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>`,
+      shopee: `<svg viewBox="0 0 24 24" width="26" height="26" fill="#EE4D2D"><path d="M12 2a4 4 0 0 0-4 4H4.5a.5.5 0 0 0-.5.5v13A2.5 2.5 0 0 0 6.5 22h11a2.5 2.5 0 0 0 2.5-2.5v-13a.5.5 0 0 0-.5-.5H16a4 4 0 0 0-4-4zm0 2a2 2 0 0 1 2 2h-4a2 2 0 0 1 2-2zm0 6.5c1.8 0 3.2 1 3.2 2.4 0 1.2-.9 2-2.6 2.3l-.9.2c-.8.2-1.2.5-1.2 1 0 .6.6 1 1.6 1 .9 0 1.6-.4 1.9-1l1.4.8c-.6 1.1-1.8 1.7-3.3 1.7-2 0-3.3-1-3.3-2.5 0-1.2.8-2 2.5-2.3l.9-.2c.9-.2 1.3-.5 1.3-1 0-.6-.6-1-1.5-1-.8 0-1.5.4-1.8.9l-1.4-.8c.6-1 1.7-1.5 3.2-1.5z"/></svg>`,
+      wrench: `<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#ea580c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>`,
+      gift: `<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#dc2626" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>`
     };
 
     const BENTO_LINKS = [
-      { fullWidth: true, platform: "TikTok", tagClass: "tag-tiktok", title: "รวมสินค้าติดเทรนด์ TikTok Showcase", desc: "กดค้นหาสินค้าในร้านได้เลย อัปเดตทุกวัน", brandSlug: "tiktok", brandColor: "000000", url: "https://tiktok.com" },
-      { fullWidth: true, platform: "Shopee", tagClass: "tag-shopee", title: "หน้าร้าน Shopee My Collection (ครบทุกหมวด)", desc: "รวมสินค้าขายดี แยกหมวดหมู่พร้อมโค้ดลดราคา", brandSlug: "shopee", brandColor: "EE4D2D", url: "https://collshp.com" },
-      { fullWidth: false, platform: "Shopee", tagClass: "tag-shopee", title: "หมวดเครื่องมือช่าง", desc: "สว่าน อุปกรณ์ซ่อมบ้าน", lucide: "wrench", color: "#ea580c", url: "https://collshp.com" },
-      { fullWidth: false, platform: "Thaimart", tagClass: "tag-thaimart", title: "โปรเด็ด Thaimart", desc: "สินค้าราคาประหยัด ส่งไว", lucide: "gift", color: "#dc2626", url: "https://thaimart.co.th" }
+      { fullWidth: true, platform: "TikTok", tagClass: "tag-tiktok", title: "รวมสินค้าติดเทรนด์ TikTok Showcase", desc: "กดค้นหาสินค้าในร้านได้เลย อัปเดตทุกวัน", iconKey: "tiktok", url: "https://tiktok.com" },
+      { fullWidth: true, platform: "Shopee", tagClass: "tag-shopee", title: "หน้าร้าน Shopee My Collection (ครบทุกหมวด)", desc: "รวมสินค้าขายดี แยกหมวดหมู่พร้อมโค้ดลดราคา", iconKey: "shopee", url: "https://collshp.com" },
+      { fullWidth: false, platform: "Shopee", tagClass: "tag-shopee", title: "หมวดเครื่องมือช่าง", desc: "สว่าน อุปกรณ์ซ่อมบ้าน", iconKey: "wrench", url: "https://collshp.com" },
+      { fullWidth: false, platform: "Thaimart", tagClass: "tag-thaimart", title: "โปรเด็ด Thaimart", desc: "สินค้าราคาประหยัด ส่งไว", iconKey: "gift", url: "https://thaimart.co.th" }
     ];
-
-    function trackClick(itemName, platform) {
-      if (!STORE_CONFIG.TRACKER_URL) return;
-      const device = /Mobi|Android/i.test(navigator.userAgent) ? "Mobile" : "Desktop";
-      fetch(STORE_CONFIG.TRACKER_URL, { method: "POST", mode: "no-cors", body: JSON.stringify({ item: itemName, platform: platform, device: device }) });
-    }
     const SAMPLE_PRODUCTS = [
       { name: "สว่านไร้สาย 21V พร้อมแบตเตอรี่ 2 ก้อน อุปกรณ์ครบชุด", category: "เครื่องมือช่าง", original_price: 1290, sale_price: 590, discount_badge: "-54%", platform: "Shopee", image_url: "https://unsplash.com", affiliate_url: "https://collshp.com" },
       { name: "หม้อทอดไร้น้ำมัน มินิมอล ขนาด 4 ลิตร ตั้งเวลาได้", category: "ของใช้ในบ้าน", original_price: 1590, sale_price: 879, discount_badge: "-45%", platform: "TikTok", image_url: "https://unsplash.com", affiliate_url: "https://tiktok.com" },
       { name: "หูฟังบลูทูธไร้สาย ตัดเสียงรบกวน เบสแน่น กันน้ำ IPX5", category: "แกดเจ็ต & ไอที", original_price: 890, sale_price: 349, discount_badge: "-60%", platform: "Thaimart", image_url: "https://unsplash.com", affiliate_url: "https://thaimart.co.th" },
       { name: "ชุดกล่องเก็บอาหารสุญญากาศ 10 ชิ้น เข้าไมโครเวฟได้", category: "ของใช้ในบ้าน", original_price: 450, sale_price: 199, discount_badge: "ส่งฟรี", platform: "Shopee", image_url: "https://unsplash.com", affiliate_url: "https://collshp.com" }
     ];
-    function initInteractiveEffects() {
-      const observer = new IntersectionObserver((entries) => {
-        entries.forEach((entry, idx) => {
-          if (entry.isIntersecting) {
-            setTimeout(() => entry.target.classList.add('visible'), idx * 60);
-            observer.unobserve(entry.target);
-          }
-        });
-      }, { threshold: 0.08 });
-      document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 
+    function initEffects() {
+      document.querySelectorAll('.reveal').forEach((el, i) => {
+        setTimeout(() => el.classList.add('visible'), i * 70);
+      });
       document.querySelectorAll('.magnetic-btn').forEach(btn => {
-        btn.addEventListener('mousemove', (e) => {
-          const rect = btn.getBoundingClientRect();
-          const x = (e.clientX - rect.left - rect.width / 2) * 0.22;
-          const y = (e.clientY - rect.top - rect.height / 2) * 0.22;
-          btn.style.transform = `translate(${x}px, ${y}px)`;
+        btn.addEventListener('mousemove', e => {
+          const r = btn.getBoundingClientRect();
+          btn.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * 0.2}px, ${(e.clientY - r.top - r.height / 2) * 0.2}px)`;
         });
-        btn.addEventListener('mouseleave', () => { btn.style.transform = 'translate(0px, 0px)'; });
+        btn.addEventListener('mouseleave', () => btn.style.transform = 'translate(0,0)');
       });
     }
 
-    document.addEventListener('pointerdown', (e) => {
+    document.addEventListener('pointerdown', e => {
       const target = e.target.closest('.buy-btn, .bento-card, .cat-pill');
       if (!target) return;
-      const rect = target.getBoundingClientRect();
-      const wave = document.createElement('span');
+      const r = target.getBoundingClientRect(), wave = document.createElement('span');
       wave.className = 'ripple-wave';
-      const size = Math.max(rect.width, rect.height);
+      const size = Math.max(r.width, r.height);
       wave.style.width = wave.style.height = `${size}px`;
-      wave.style.left = `${e.clientX - rect.left - size / 2}px`;
-      wave.style.top = `${e.clientY - rect.top - size / 2}px`;
+      wave.style.left = `${e.clientX - r.left - size / 2}px`;
+      wave.style.top = `${e.clientY - r.top - size / 2}px`;
       target.appendChild(wave);
       setTimeout(() => wave.remove(), 550);
     });
-
-    window.addEventListener('scroll', () => {
-      const sy = window.scrollY;
-      document.querySelectorAll('.orb').forEach(orb => {
-        orb.style.transform = `translateY(${sy * parseFloat(orb.dataset.speed)}px)`;
-      });
-      const bannerImg = document.getElementById('heroBannerImg');
-      if (bannerImg && sy < 400) bannerImg.style.transform = `translateY(${sy * 0.12}px) scale(${1 + sy * 0.00015})`;
-    }, { passive: true });
     document.getElementById('heroBannerImg').src = STORE_CONFIG.BANNER_IMAGE;
-    function buildBentoIcon(item) {
-      if (item.brandSlug) return `<div class="icon-box-3d" style="width:54px; height:54px; margin-left:10px;"><img src="https://simpleicons.org{item.brandSlug}/${item.brandColor}" style="width:28px; height:28px;" alt="${item.platform}"></div>`;
-      return `<div class="icon-box-3d" style="margin-bottom:10px;"><i data-lucide="${item.lucide}" style="color:${item.color}; width:24px; height:24px;"></i></div>`;
-    }
-
     document.getElementById('bentoContainer').innerHTML = BENTO_LINKS.map(item => `
-      <a href="${item.url}" target="_blank" rel="noopener noreferrer" onclick="trackClick('${item.title}', '${item.platform}')" class="bento-card reveal ${item.fullWidth ? 'bento-full' : ''}">
-        ${!item.fullWidth ? buildBentoIcon(item) : ''}
+      <a href="${item.url}" target="_blank" rel="noopener noreferrer" class="bento-card reveal ${item.fullWidth ? 'bento-full' : ''}">
+        ${!item.fullWidth ? `<div class="icon-box-3d" style="margin-bottom:10px;">${SVG_ICONS[item.iconKey]}</div>` : ''}
         <div><span class="bento-tag ${item.tagClass}">${item.platform}</span><div class="bento-title">${item.title}</div><div class="bento-desc">${item.desc}</div></div>
-        ${item.fullWidth ? buildBentoIcon(item) : ''}
+        ${item.fullWidth ? `<div class="icon-box-3d" style="width:54px; height:54px; margin-left:10px;">${SVG_ICONS[item.iconKey]}</div>` : ''}
       </a>`).join('');
-    lucide.createIcons();
 
     let totalSeconds = 4 * 3600 + 35 * 60;
     setInterval(() => {
@@ -197,47 +172,31 @@
       document.getElementById('seconds').textContent = String(totalSeconds % 60).padStart(2, '0');
     }, 1000);
 
-    let allProducts = [], activeCategory = 'all';
-    function parseCSV(text) {
-      const lines = text.split('\n').filter(l => l.trim() !== '');
-      const headers = lines[0].split(',').map(h => h.trim().replace(/^"|"$/g, ''));
-      return lines.slice(1).map(line => {
-        const vals = line.match(/(".*?"|[^",\s]+)(?=\s*,|\s*$)/g) || [];
-        const obj = {}; headers.forEach((h, i) => obj[h] = (vals[i] || '').replace(/^"|"$/g, '').trim()); return obj;
-      });
-    }
-
-    async function loadProducts() {
-      if (STORE_CONFIG.SHEET_CSV_URL) {
-        try { const res = await fetch(STORE_CONFIG.SHEET_CSV_URL); allProducts = parseCSV(await res.text()); }
-        catch (e) { allProducts = SAMPLE_PRODUCTS; }
-      } else { await new Promise(r => setTimeout(r, 450)); allProducts = SAMPLE_PRODUCTS; }
-      renderCategories(); renderProducts();
-    }
-
+    let allProducts = SAMPLE_PRODUCTS, activeCategory = 'all';
     function renderCategories() {
       const cats = ['all', ...new Set(allProducts.map(p => p.category).filter(Boolean))];
       const bar = document.getElementById('categoryBar');
       bar.innerHTML = cats.map(c => `<button class="cat-pill magnetic-btn ${c === activeCategory ? 'active' : ''}" data-cat="${c}">${c === 'all' ? 'ทั้งหมด' : c}</button>`).join('');
       bar.querySelectorAll('.cat-pill').forEach(btn => btn.addEventListener('click', () => { activeCategory = btn.dataset.cat; renderCategories(); renderProducts(); }));
-      initInteractiveEffects();
+      initEffects();
     }
 
     function renderProducts() {
       const kw = document.getElementById('searchInput').value.toLowerCase().trim();
       const grid = document.getElementById('productGrid');
-      const filtered = allProducts.filter(p => (activeCategory === 'all' || p.category === activeCategory) && (!kw || (p.name && p.name.toLowerCase().includes(kw))));
+      const filtered = allProducts.filter(p => (activeCategory === 'all' || p.category === activeCategory) && (!kw || p.name.toLowerCase().includes(kw)));
       if (!filtered.length) { grid.innerHTML = `<div class="empty-state">ไม่พบสินค้าที่ค้นหา ลองเลือกหมวดอื่นครับ</div>`; return; }
       grid.innerHTML = filtered.map(p => {
         const orig = Number(p.original_price), sale = Number(p.sale_price), hasDisc = orig > sale && sale > 0;
         const badge = p.discount_badge || (hasDisc ? `-${Math.round(((orig - sale) / orig) * 100)}%` : ''), plat = p.platform || 'Shopee';
-        return `<div class="product-card reveal">${badge ? `<div class="discount-badge">${badge}</div>` : ''}<div class="product-img-wrap"><img src="${p.image_url}" alt="${p.name}" loading="lazy"></div><div class="product-info"><div class="product-title">${p.name}</div><div><div class="price-row">${hasDisc ? `<span class="old-price">฿${orig.toLocaleString()}</span>` : ''}<span class="sale-price">฿${sale ? sale.toLocaleString() : p.sale_price}</span></div><a href="${p.affiliate_url}" target="_blank" rel="noopener noreferrer" onclick="trackClick('${p.name.replace(/'/g, "")}', '${plat}')" class="buy-btn magnetic-btn btn-${plat}">ซื้อเลย (${plat})</a></div></div></div>`;
+        return `<div class="product-card reveal">${badge ? `<div class="discount-badge">${badge}</div>` : ''}<div class="product-img-wrap"><img src="${p.image_url}" alt="${p.name}" loading="lazy"></div><div class="product-info"><div class="product-title">${p.name}</div><div><div class="price-row">${hasDisc ? `<span class="old-price">฿${orig.toLocaleString()}</span>` : ''}<span class="sale-price">฿${sale.toLocaleString()}</span></div><a href="${p.affiliate_url}" target="_blank" rel="noopener noreferrer" class="buy-btn magnetic-btn btn-${plat}">ซื้อเลย (${plat})</a></div></div></div>`;
       }).join('');
-      initInteractiveEffects();
+      initEffects();
     }
 
     document.getElementById('searchInput').addEventListener('input', renderProducts);
-    loadProducts();
+    renderCategories(); renderProducts();
   </script>
 </body>
 </html>
+
