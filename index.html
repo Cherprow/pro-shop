@@ -257,7 +257,7 @@
     async function loadProducts() {
       if (STORE_CONFIG.SHEET_CSV_URL) {
         try {
-          const res = await fetch(STORE_CONFIG.SHEET_CSV_URL);
+          const res = await fetch(STORE_CONFIG.SHEET_CSV_URL + "&t=" + Date.now());
           const parsed = parseCSV(await res.text());
           allProducts = parsed.length > 0 ? parsed : SAMPLE_PRODUCTS;
         } catch (e) { allProducts = SAMPLE_PRODUCTS; }
