@@ -101,19 +101,50 @@
   </div>
   <script>
     const STORE_CONFIG = {
-      // 1. เซฟภาพแบนเนอร์ Stack Hook ตั้งชื่อว่า banner.png อัปโหลดไว้ใน GitHub โฟลเดอร์เดียวกับ index.html
       BANNER_IMAGE: "banner.png",
-      // 2. วางลิงก์ .csv จาก Google Sheets ตรงนี้ (หากเว้นว่างไว้ จะโชว์สินค้าตัวอย่างให้ก่อน)
-      SHEET_CSV_URL: ""
+      SHEET_CSV_URL: "" // วางลิงก์ .csv จาก Google Sheets ตรงนี้ (หากมี)
     };
 
-    const BENTO_LINKS = [
-      { fullWidth: true, platform: "TikTok", tagClass: "tag-tiktok", title: "รวมสินค้าติดเทรนด์ TikTok Showcase", desc: "กดค้นหาสินค้าในร้านได้เลย อัปเดตทุกวัน", iconUrl: "https://githubusercontent.com", url: "https://tiktok.com" },
-      { fullWidth: false, platform: "Shopee", tagClass: "tag-shopee", title: "หมวดเครื่องมือช่าง", desc: "สว่าน อุปกรณ์ซ่อมบ้าน", iconUrl: "https://githubusercontent.com", url: "https://shopee.co.th" },
-      { fullWidth: false, platform: "Shopee", tagClass: "tag-shopee", title: "หมวดของใช้ในบ้าน", desc: "จัดระเบียบ ครัวเรือน", iconUrl: "https://githubusercontent.com", url: "https://shopee.co.th" },
-      { fullWidth: false, platform: "Shopee", tagClass: "tag-shopee", title: "หมวดแกดเจ็ต & ไอที", desc: "สายชาร์จ หูฟัง ขาตั้ง", iconUrl: "https://githubusercontent.com", url: "https://shopee.co.th" },
-      { fullWidth: false, platform: "Thaimart", tagClass: "tag-thaimart", title: "โปรเด็ด Thaimart", desc: "สินค้าราคาประหยัด ส่งไว", iconUrl: "https://githubusercontent.com", url: "https://thaimart.co.th" }
+        const BENTO_LINKS = [
+      {
+        fullWidth: true,
+        platform: "TikTok",
+        tagClass: "tag-tiktok",
+        title: "รวมสินค้าติดเทรนด์ TikTok Showcase",
+        desc: "กดค้นหาสินค้าในร้านได้เลย อัปเดตทุกวัน",
+        iconUrl: "icon-tiktok.png",
+        url: "https://tiktok.com"
+      },
+      {
+        fullWidth: true,
+        platform: "Shopee",
+        tagClass: "tag-shopee",
+        title: "หน้าร้าน Shopee My Collection (ครบทุกหมวด)",
+        desc: "รวมสินค้าขายดี แยกหมวดหมู่พร้อมโค้ดลดราคา",
+        iconUrl: "icon-shopee.png",
+        url: "https://collshp.com"
+      },
+      {
+        fullWidth: false,
+        platform: "Shopee",
+        tagClass: "tag-shopee",
+        title: "หมวดเครื่องมือช่าง",
+        desc: "สว่าน อุปกรณ์ซ่อมบ้าน",
+        iconUrl: "icon-tools.png",
+        url: "https://collshp.com"
+      },
+      {
+        fullWidth: false,
+        platform: "Thaimart",
+        tagClass: "tag-thaimart",
+        title: "โปรเด็ด Thaimart",
+        desc: "สินค้าราคาประหยัด ส่งไว",
+        iconUrl: "icon-thaimart.png",
+        url: "https://thaimart.co.th"
+      }
     ];
+
+
     const SAMPLE_PRODUCTS = [
       { name: "สว่านไร้สาย 21V พร้อมแบตเตอรี่ 2 ก้อน อุปกรณ์ครบชุด", category: "เครื่องมือช่าง", original_price: 1290, sale_price: 590, discount_badge: "-54%", platform: "Shopee", image_url: "https://unsplash.com", affiliate_url: "https://shopee.co.th" },
       { name: "หม้อทอดไร้น้ำมัน มินิมอล ขนาด 4 ลิตร ตั้งเวลาได้", category: "ของใช้ในบ้าน", original_price: 1590, sale_price: 879, discount_badge: "-45%", platform: "TikTok", image_url: "https://unsplash.com", affiliate_url: "https://tiktok.com" },
