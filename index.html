@@ -210,17 +210,26 @@
 
     let allProducts = [], activeCategory = 'all';
 
-    function parseCSV(text) {
-      const lines = text.split('\n').filter(l => l.trim() !== '');
+        function parseCSV(text) {
+      const lines = text.split(/\r?\n/).filter(l => l.trim() !== '');
       if (lines.length <= 1) return [];
-      const headers = lines[0].split(',').map(h => h.trim().replace(/^"|"$/g, ''));
+      const splitLine = (str) => {
+        const res = []; let cur = '', inQ = false;
+        for (let ch of str) {
+          if (ch === '"') inQ = !inQ;
+          else if (ch === ',' && !inQ) { res.push(cur.trim()); cur = ''; }
+          else cur += ch;
+        }
+        res.push(cur.trim()); return res;
+      };
+      const headers = splitLine(lines[0]);
       return lines.slice(1).map(line => {
-        const vals = line.match(/(".*?"|[^",]+)(?=\s*,|\s*$)/g) || [];
-        const obj = {};
-        headers.forEach((h, i) => obj[h] = (vals[i] || '').replace(/^"|"$/g, '').trim());
+        const vals = splitLine(line), obj = {};
+        headers.forEach((h, i) => obj[h] = (vals[i] || '').trim());
         return obj;
       });
     }
+
 
     function renderCategories() {
       const cats = ['all', ...new Set(allProducts.map(p => p.category).filter(Boolean))];
