@@ -244,14 +244,16 @@
         </div>`;
         return;
       }
-      grid.innerHTML = filtered.map(p => {
+        grid.innerHTML = filtered.map(p => {
         const orig = Number(p.original_price), sale = Number(p.sale_price), hasDisc = orig > sale && sale > 0;
-        const badge = p.discount_badge || (hasDisc ? `-${Math.round(((orig - sale) / orig) * 100)}%` : ''), plat = p.platform || 'Shopee';
+        const badge = p.discount_badge || (hasDisc ? `-${Math.round(((orig - sale) / orig) * 100)}%` : '');
+        const plat = (p.platform || 'Shopee').trim();
         const safeName = (p.name || 'สินค้า').replace(/'/g, "");
-        const imgSrc = (p.image_url && p.image_url.length > 25) ? p.image_url : makeImg("#fb923c", "#ea580c", safeName.slice(0, 14));
+        const imgSrc = (p.image_url && p.image_url.trim().length > 0) ? p.image_url.trim() : makeImg("#fb923c", "#ea580c", safeName.slice(0, 14));
         return `<div class="product-card reveal">${badge ? `<div class="discount-badge">${badge}</div>` : ''}<div class="product-img-wrap"><img src="${imgSrc}" alt="${safeName}" loading="lazy"></div><div class="product-info"><div class="product-title">${safeName}</div><div><div class="price-row">${hasDisc ? `<span class="old-price">฿${orig.toLocaleString()}</span>` : ''}<span class="sale-price">฿${sale ? sale.toLocaleString() : p.sale_price}</span></div><a href="${p.affiliate_url}" target="_blank" rel="noopener noreferrer" onclick="trackClick('${safeName}', '${plat}')" class="buy-btn magnetic-btn btn-${plat}">ซื้อเลย (${plat})</a></div></div></div>`;
       }).join('');
       initEffects();
+
     }
 
     async function loadProducts() {
