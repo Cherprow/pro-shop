@@ -204,42 +204,34 @@
       document.getElementById('seconds').textContent = String(totalSeconds % 60).padStart(2, '0');
     }, 1000);
 
-    let allProducts = SAMPLE_PRODUCTS, activeCategory = 'all';
-    function renderCategories() {
-      const cats = ['all', ...new Set(allProducts.map(p => p.category).filter(Boolean))];
-      const bar = document.getElementById('categoryBar');
-      bar.innerHTML = cats.map(c => `<button class="cat-pill magnetic-btn ${c === activeCategory ? 'active' : ''}" data-cat="${c}">${c === 'all' ? 'ทั้งหมด' : c}</button>`).join('');
-      bar.querySelectorAll('.cat-pill').forEach(btn => btn.addEventListener('click', () => { activeCategory = btn.dataset.cat; renderCategories(); renderProducts(); }));
-      initEffects();
+        let allProducts = [], activeCategory = 'all';
+
+    function parseCSV(text) {
+      const lines = text.split('\n').filter(l => l.trim() !== '');
+      if (lines.length <= 1) return [];
+      const headers = lines[0].split(',').map(h => h.trim().replace(/^"|"$/g, ''));
+      return lines.slice(1).map(line => {
+        const vals = line.match(/(".*?"|[^",]+)(?=\s*,|\s*$)/g) || [];
+        const obj = {};
+        headers.forEach((h, i) => obj[h] = (vals[i] || '').replace(/^"|"$/g, '').trim());
+        return obj;
+      });
     }
 
-      function renderProducts() {
-      const kw = document.getElementById('searchInput').value.toLowerCase().trim();
-      const grid = document.getElementById('productGrid');
-      const filtered = allProducts.filter(p => (activeCategory === 'all' || p.category === activeCategory) && (!kw || p.name.toLowerCase().includes(kw)));
-      if (!filtered.length) {
-        grid.innerHTML = `<div class="empty-state" style="background:rgba(255,255,255,0.85); border-radius:20px; padding:20px;">
-          <div style="margin-bottom:12px; color:#1e293b; font-weight:600;">ไม่พบ "${kw}" ในรายการแนะนำ</div>
-          <div style="display:flex; gap:8px; justify-content:center;">
-            <a href="${SHOPEE_LINK}" target="_blank" onclick="trackClick('ค้นหา: ${kw}', 'Shopee')" class="buy-btn btn-Shopee" style="width:auto; padding:8px 16px;">ไปค้นหาใน Shopee</a>
-            <a href="${TIKTOK_LINK}" target="_blank" onclick="trackClick('ค้นหา: ${kw}', 'TikTok')" class="buy-btn btn-TikTok" style="width:auto; padding:8px 16px;">ไปค้นหาใน TikTok</a>
-          </div>
-        </div>`;
-        return;
+    async function loadProducts() {
+      if (STORE_CONFIG.SHEET_CSV_URL) {
+        try {
+          const res = await fetch(STORE_CONFIG.SHEET_CSV_URL);
+          const parsed = parseCSV(await res.text());
+          allProducts = parsed.length > 0 ? parsed : SAMPLE_PRODUCTS;
+        } catch (e) { allProducts = SAMPLE_PRODUCTS; }
+      } else {
+        allProducts = SAMPLE_PRODUCTS;
       }
-      grid.innerHTML = filtered.map(p => {
-        const orig = Number(p.original_price), sale = Number(p.sale_price), hasDisc = orig > sale && sale > 0;
-        const badge = p.discount_badge || (hasDisc ? `-${Math.round(((orig - sale) / orig) * 100)}%` : ''), plat = p.platform || 'Shopee';
-        const safeName = p.name.replace(/'/g, "");
-        return `<div class="product-card reveal">${badge ? `<div class="discount-badge">${badge}</div>` : ''}<div class="product-img-wrap"><img src="${p.image_url}" alt="${p.name}" loading="lazy"></div><div class="product-info"><div class="product-title">${p.name}</div><div><div class="price-row">${hasDisc ? `<span class="old-price">฿${orig.toLocaleString()}</span>` : ''}<span class="sale-price">฿${sale.toLocaleString()}</span></div><a href="${p.affiliate_url}" target="_blank" rel="noopener noreferrer" onclick="trackClick('${safeName}', '${plat}')" class="buy-btn magnetic-btn btn-${plat}">ซื้อเลย (${plat})</a></div></div></div>`;
-      }).join('');
-      initEffects();
+      renderCategories();
+      renderProducts();
     }
-
-
-
-    document.getElementById('searchInput').addEventListener('input', renderProducts);
-    renderCategories(); renderProducts();
+    loadProducts();
   </script>
 </body>
 </html>
