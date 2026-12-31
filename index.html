@@ -3,70 +3,67 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>รวมโปรเด็ด คัดมาให้แล้ว | Official Storefront</title>
+  <title>รวมโปรเด็ด HOT DEALS | Official Storefront</title>
   <link rel="preconnect" href="https://googleapis.com">
   <link rel="preconnect" href="https://gstatic.com" crossorigin>
   <link href="https://googleapis.com" rel="stylesheet">
   <style>
     :root {
-      --bg-gradient: radial-gradient(circle at 15% 15%, #2e1065 0%, #0f172a 45%, #090d16 100%);
-      --glass-bg: rgba(255, 255, 255, 0.06);
-      --glass-border: rgba(255, 255, 255, 0.14);
-      --glass-highlight: rgba(255, 255, 255, 0.25);
-      --text-main: #f8fafc;
-      --text-muted: #94a3b8;
-      --accent-tiktok: linear-gradient(135deg, #ff0050 0%, #00f2fe 100%);
+      --bg-gradient: linear-gradient(160deg, #e0f2fe 0%, #fce7f3 48%, #fef3c7 100%);
+      --glass-bg: rgba(255, 255, 255, 0.72);
+      --glass-border: rgba(255, 255, 255, 0.9);
+      --text-main: #1e293b;
+      --text-muted: #64748b;
+      --accent-tiktok: linear-gradient(135deg, #111827 0%, #ff0050 100%);
       --accent-shopee: linear-gradient(135deg, #ff5722 0%, #ff8a65 100%);
       --accent-thaimart: linear-gradient(135deg, #dc2626 0%, #f87171 100%);
-      --accent-lazada: linear-gradient(135deg, #1d4ed8 0%, #60a5fa 100%);
+      --accent-lazada: linear-gradient(135deg, #2563eb 0%, #60a5fa 100%);
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Prompt', sans-serif; -webkit-tap-highlight-color: transparent; }
     body { background: var(--bg-gradient); background-attachment: fixed; color: var(--text-main); min-height: 100vh; padding-bottom: 40px; overflow-x: hidden; }
-    .orb { position: fixed; border-radius: 50%; filter: blur(80px); z-index: -1; opacity: 0.5; pointer-events: none; }
-    .orb-1 { width: 280px; height: 280px; background: #7c3aed; top: -60px; left: -60px; }
-    .orb-2 { width: 250px; height: 250px; background: #ec4899; bottom: 10%; right: -80px; }
-    .orb-3 { width: 200px; height: 200px; background: #06b6d4; top: 45%; left: -50px; }
-    .container { max-width: 480px; margin: 0 auto; padding: 16px; }
-    .floating-nav { position: sticky; top: 12px; z-index: 100; background: rgba(15, 23, 42, 0.78); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border: 1px solid var(--glass-border); border-radius: 999px; padding: 8px 14px; display: flex; align-items: center; gap: 10px; box-shadow: 0 10px 30px rgba(0,0,0,0.4); margin-bottom: 20px; }
-    .nav-avatar { width: 36px; height: 36px; border-radius: 50%; background: linear-gradient(135deg, #f59e0b, #ef4444); display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0; border: 2px solid rgba(255,255,255,0.4); }
-    .search-box { flex: 1; display: flex; align-items: center; background: rgba(255,255,255,0.08); border-radius: 999px; padding: 6px 12px; }
-    .search-box input { background: transparent; border: none; color: #fff; width: 100%; font-size: 13px; outline: none; margin-left: 6px; }
-    .search-box input::placeholder { color: #cbd5e1; }
-    .hero-banner { background: linear-gradient(135deg, rgba(124,58,237,0.35), rgba(236,72,153,0.25)); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border: 1px solid var(--glass-highlight); border-radius: 24px; padding: 20px; position: relative; overflow: hidden; margin-bottom: 20px; box-shadow: 0 15px 35px rgba(0,0,0,0.3); }
-    .hero-badge { display: inline-flex; align-items: center; gap: 6px; background: rgba(255,255,255,0.15); padding: 4px 12px; border-radius: 999px; font-size: 11px; font-weight: 600; margin-bottom: 10px; border: 1px solid rgba(255,255,255,0.2); }
-    .hero-title { font-size: 20px; font-weight: 700; line-height: 1.3; margin-bottom: 6px; }
-    .hero-sub { font-size: 12px; color: #e2e8f0; margin-bottom: 14px; max-width: 75%; }
-    .hero-3d-icon { position: absolute; right: -5px; bottom: -5px; font-size: 82px; filter: drop-shadow(0 10px 15px rgba(0,0,0,0.5)); transform: rotate(-12deg); user-select: none; }
-    .countdown-bar { display: inline-flex; align-items: center; gap: 8px; background: rgba(0,0,0,0.45); padding: 6px 12px; border-radius: 12px; font-size: 12px; border: 1px solid rgba(255,255,255,0.1); }
-    .time-box { background: #ef4444; color: #fff; font-weight: 700; padding: 2px 6px; border-radius: 6px; font-variant-numeric: tabular-nums; }
-    .section-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; font-size: 15px; font-weight: 600; }
+    .orb { position: fixed; border-radius: 50%; filter: blur(70px); z-index: -1; opacity: 0.65; pointer-events: none; }
+    .orb-1 { width: 260px; height: 260px; background: #7dd3fc; top: -40px; left: -40px; }
+    .orb-2 { width: 240px; height: 240px; background: #f9a8d4; bottom: 15%; right: -60px; }
+    .orb-3 { width: 220px; height: 220px; background: #fde047; top: 45%; left: -50px; }
+    .container { max-width: 480px; margin: 0 auto; padding: 14px; }
+    .floating-nav { position: sticky; top: 10px; z-index: 100; background: rgba(255, 255, 255, 0.85); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border: 1.5px solid #fff; border-radius: 999px; padding: 8px 14px; display: flex; align-items: center; gap: 10px; box-shadow: 0 8px 25px rgba(148, 163, 184, 0.25); margin-bottom: 16px; }
+    .nav-avatar { width: 38px; height: 38px; border-radius: 50%; background: linear-gradient(135deg, #38bdf8, #f472b6); display: flex; align-items: center; justify-content: center; flex-shrink: 0; box-shadow: 0 4px 10px rgba(244, 114, 182, 0.35); }
+    .nav-avatar img { width: 26px; height: 26px; object-fit: contain; }
+    .search-box { flex: 1; display: flex; align-items: center; background: rgba(241, 245, 249, 0.9); border-radius: 999px; padding: 7px 12px; }
+    .search-box input { background: transparent; border: none; color: #1e293b; width: 100%; font-size: 13px; outline: none; margin-left: 6px; }
+    .search-box input::placeholder { color: #94a3b8; }
+    .hero-wrap { background: var(--glass-bg); backdrop-filter: blur(16px); border: 1.5px solid #fff; border-radius: 24px; padding: 10px; margin-bottom: 20px; box-shadow: 0 12px 30px rgba(148, 163, 184, 0.25); }
+    .hero-banner-img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 16px; display: block; }
+    .countdown-strip { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 10px 6px 4px; font-size: 13px; font-weight: 600; color: #be123c; }
+    .time-box { background: linear-gradient(135deg, #f43f5e, #fb923c); color: #fff; font-weight: 700; padding: 2px 8px; border-radius: 8px; font-variant-numeric: tabular-nums; box-shadow: 0 3px 8px rgba(244, 63, 94, 0.3); }
+    .section-header { display: flex; align-items: center; gap: 6px; margin-bottom: 12px; font-size: 15px; font-weight: 700; color: #0f172a; }
     .bento-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 24px; }
-    .bento-card { background: var(--glass-bg); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border: 1px solid var(--glass-border); border-radius: 20px; padding: 16px; text-decoration: none; color: #fff; position: relative; overflow: hidden; transition: transform 0.2s ease; display: flex; flex-direction: column; justify-content: space-between; }
+    .bento-card { background: var(--glass-bg); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border: 1.5px solid var(--glass-border); border-radius: 22px; padding: 14px; text-decoration: none; color: var(--text-main); position: relative; overflow: hidden; transition: transform 0.2s ease; display: flex; flex-direction: column; justify-content: space-between; box-shadow: 0 8px 20px rgba(148, 163, 184, 0.18); }
     .bento-card:active { transform: scale(0.97); }
-    .bento-full { grid-column: span 2; background: linear-gradient(135deg, rgba(255,0,80,0.22), rgba(0,242,254,0.16)); border: 1px solid rgba(255,255,255,0.25); flex-direction: row; align-items: center; }
-    .bento-icon-3d { font-size: 34px; margin-bottom: 8px; filter: drop-shadow(0 6px 10px rgba(0,0,0,0.4)); }
-    .bento-full .bento-icon-3d { font-size: 46px; margin-bottom: 0; margin-left: 12px; }
-    .bento-tag { font-size: 10px; font-weight: 600; padding: 2px 8px; border-radius: 6px; display: inline-block; margin-bottom: 4px; width: fit-content; }
-    .tag-tiktok { background: #ff0050; } .tag-shopee { background: #ff5722; } .tag-thaimart { background: #dc2626; }
-    .bento-title { font-size: 14px; font-weight: 600; line-height: 1.3; }
+    .bento-full { grid-column: span 2; background: linear-gradient(135deg, rgba(255,255,255,0.88), rgba(252,231,243,0.85)); flex-direction: row; align-items: center; justify-content: space-between; }
+    .bento-icon-3d { width: 52px; height: 52px; object-fit: contain; margin-bottom: 8px; filter: drop-shadow(0 6px 10px rgba(0,0,0,0.15)); }
+    .bento-full .bento-icon-3d { width: 68px; height: 68px; margin-bottom: 0; margin-left: 10px; }
+    .bento-tag { font-size: 10px; font-weight: 600; color: #fff; padding: 2px 9px; border-radius: 999px; display: inline-block; margin-bottom: 5px; width: fit-content; }
+    .tag-tiktok { background: #111827; } .tag-shopee { background: #ff5722; } .tag-thaimart { background: #dc2626; }
+    .bento-title { font-size: 14px; font-weight: 700; line-height: 1.3; color: #0f172a; }
     .bento-desc { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
     .category-scroll { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 14px; scrollbar-width: none; }
     .category-scroll::-webkit-scrollbar { display: none; }
-    .cat-pill { background: var(--glass-bg); border: 1px solid var(--glass-border); color: var(--text-muted); padding: 7px 14px; border-radius: 999px; font-size: 12px; white-space: nowrap; cursor: pointer; transition: all 0.2s; }
-    .cat-pill.active { background: #fff; color: #0f172a; font-weight: 600; border-color: #fff; box-shadow: 0 4px 15px rgba(255,255,255,0.25); }
+    .cat-pill { background: rgba(255,255,255,0.75); border: 1.5px solid #fff; color: var(--text-muted); padding: 7px 15px; border-radius: 999px; font-size: 12px; font-weight: 500; white-space: nowrap; cursor: pointer; transition: all 0.2s; }
+    .cat-pill.active { background: linear-gradient(135deg, #f97316, #ec4899); color: #fff; font-weight: 600; border-color: transparent; box-shadow: 0 4px 12px rgba(236, 72, 153, 0.35); }
     .product-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
-    .product-card { background: var(--glass-bg); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border: 1px solid var(--glass-border); border-radius: 18px; overflow: hidden; display: flex; flex-direction: column; position: relative; }
-    .discount-badge { position: absolute; top: 8px; left: 8px; background: linear-gradient(135deg, #ef4444, #f97316); color: #fff; font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 8px; z-index: 2; box-shadow: 0 4px 10px rgba(239,68,68,0.4); }
-    .product-img-wrap { width: 100%; aspect-ratio: 1 / 1; background: rgba(255,255,255,0.04); overflow: hidden; }
+    .product-card { background: rgba(255, 255, 255, 0.85); backdrop-filter: blur(12px); border: 1.5px solid #fff; border-radius: 20px; overflow: hidden; display: flex; flex-direction: column; position: relative; box-shadow: 0 8px 20px rgba(148, 163, 184, 0.18); }
+    .discount-badge { position: absolute; top: 8px; left: 8px; background: linear-gradient(135deg, #ef4444, #f97316); color: #fff; font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px; z-index: 2; box-shadow: 0 4px 10px rgba(239,68,68,0.35); }
+    .product-img-wrap { width: 100%; aspect-ratio: 1 / 1; background: #f8fafc; overflow: hidden; }
     .product-img-wrap img { width: 100%; height: 100%; object-fit: cover; }
     .product-info { padding: 10px; display: flex; flex-direction: column; flex: 1; justify-content: space-between; }
-    .product-title { font-size: 12px; font-weight: 400; line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; margin-bottom: 8px; color: #f1f5f9; }
+    .product-title { font-size: 12px; font-weight: 500; line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; margin-bottom: 8px; color: #1e293b; }
     .price-row { display: flex; align-items: baseline; gap: 6px; margin-bottom: 8px; }
-    .old-price { font-size: 11px; color: var(--text-muted); text-decoration: line-through; }
-    .sale-price { font-size: 16px; font-weight: 700; color: #fb7185; }
-    .buy-btn { display: block; width: 100%; text-align: center; padding: 8px; border-radius: 10px; font-size: 12px; font-weight: 600; color: #fff; text-decoration: none; box-shadow: 0 4px 12px rgba(0,0,0,0.25); }
+    .old-price { font-size: 11px; color: #94a3b8; text-decoration: line-through; }
+    .sale-price { font-size: 16px; font-weight: 700; color: #e11d48; }
+    .buy-btn { display: block; width: 100%; text-align: center; padding: 8px; border-radius: 12px; font-size: 12px; font-weight: 600; color: #fff; text-decoration: none; box-shadow: 0 4px 10px rgba(0,0,0,0.15); }
     .btn-Shopee { background: var(--accent-shopee); } .btn-TikTok { background: var(--accent-tiktok); } .btn-Thaimart { background: var(--accent-thaimart); } .btn-Lazada { background: var(--accent-lazada); }
-    .skeleton { background: linear-gradient(90deg, rgba(255,255,255,0.05) 25%, rgba(255,255,255,0.12) 50%, rgba(255,255,255,0.05) 75%); background-size: 200% 100%; animation: shimmer 1.5s infinite; border-radius: 18px; height: 250px; }
+    .skeleton { background: linear-gradient(90deg, rgba(255,255,255,0.5) 25%, rgba(255,255,255,0.9) 50%, rgba(255,255,255,0.5) 75%); background-size: 200% 100%; animation: shimmer 1.5s infinite; border-radius: 20px; height: 250px; }
     @keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
     .empty-state { grid-column: span 2; text-align: center; padding: 30px 10px; color: var(--text-muted); font-size: 13px; }
   </style>
@@ -77,23 +74,22 @@
   <div class="orb orb-3"></div>
   <div class="container">
     <nav class="floating-nav">
-      <div class="nav-avatar" id="storeAvatar">🛍️</div>
+      <div class="nav-avatar">
+        <img src="https://githubusercontent.com" alt="Logo">
+      </div>
       <div class="search-box">
         <span>🔍</span>
         <input type="text" id="searchInput" placeholder="ค้นหาสินค้าลดราคา...">
       </div>
     </nav>
-    <header class="hero-banner">
-      <div class="hero-badge">⚡ FLASH DEAL & HOT ITEMS</div>
-      <h1 class="hero-title" id="storeName">รวมโปรเด็ด คัดมาให้แล้ว</h1>
-      <p class="hero-sub">อัปเดตของแท้ ราคาประหยัด กดเลือกหมวดหมู่หรือค้นหาสินค้าด้านล่างได้เลย</p>
-      <div class="countdown-bar">
-        <span>🔥 ดีลพิเศษจบใน:</span>
+    <header class="hero-wrap">
+      <img id="heroBannerImg" class="hero-banner-img" src="banner.png" alt="รวมโปรเด็ด HOT DEALS" onerror="this.src='https://unsplash.com'">
+      <div class="countdown-strip">
+        <span>⚡ ดีลพิเศษจบใน:</span>
         <span class="time-box" id="hours">04</span>:
         <span class="time-box" id="minutes">35</span>:
         <span class="time-box" id="seconds">00</span>
       </div>
-      <div class="hero-3d-icon">📣</div>
     </header>
     <div class="section-header"><span>🚀 เลือกช้อปตามช่องทาง / หมวดหมู่</span></div>
     <section class="bento-grid" id="bentoContainer"></section>
@@ -105,17 +101,18 @@
   </div>
   <script>
     const STORE_CONFIG = {
-      name: "รวมโปรเด็ด คัดมาให้แล้ว",
-      avatarEmoji: "🛍️",
-      SHEET_CSV_URL: "" // วางลิงก์ .csv จาก Google Sheets ตรงนี้
+      // 1. เซฟภาพแบนเนอร์ Stack Hook ตั้งชื่อว่า banner.png อัปโหลดไว้ใน GitHub โฟลเดอร์เดียวกับ index.html
+      BANNER_IMAGE: "banner.png",
+      // 2. วางลิงก์ .csv จาก Google Sheets ตรงนี้ (หากเว้นว่างไว้ จะโชว์สินค้าตัวอย่างให้ก่อน)
+      SHEET_CSV_URL: ""
     };
 
     const BENTO_LINKS = [
-      { fullWidth: true, platform: "TikTok", tagClass: "tag-tiktok", title: "รวมสินค้าติดเทรนด์ TikTok Showcase", desc: "กดค้นหาสินค้าในร้านได้เลย อัปเดตทุกวัน", icon: "🔥", url: "https://tiktok.com" },
-      { fullWidth: false, platform: "Shopee", tagClass: "tag-shopee", title: "หมวดเครื่องมือช่าง", desc: "สว่าน อุปกรณ์ซ่อมบ้าน", icon: "🛠️", url: "https://shopee.co.th" },
-      { fullWidth: false, platform: "Shopee", tagClass: "tag-shopee", title: "หมวดของใช้ในบ้าน", desc: "จัดระเบียบ ครัวเรือน", icon: "🏠", url: "https://shopee.co.th" },
-      { fullWidth: false, platform: "Shopee", tagClass: "tag-shopee", title: "หมวดแกดเจ็ต & ไอที", desc: "สายชาร์จ หูฟัง ขาตั้ง", icon: "🎧", url: "https://shopee.co.th" },
-      { fullWidth: false, platform: "Thaimart", tagClass: "tag-thaimart", title: "โปรเด็ด Thaimart", desc: "สินค้าราคาประหยัด ส่งไว", icon: "🎁", url: "https://thaimart.co.th" }
+      { fullWidth: true, platform: "TikTok", tagClass: "tag-tiktok", title: "รวมสินค้าติดเทรนด์ TikTok Showcase", desc: "กดค้นหาสินค้าในร้านได้เลย อัปเดตทุกวัน", iconUrl: "https://githubusercontent.com", url: "https://tiktok.com" },
+      { fullWidth: false, platform: "Shopee", tagClass: "tag-shopee", title: "หมวดเครื่องมือช่าง", desc: "สว่าน อุปกรณ์ซ่อมบ้าน", iconUrl: "https://githubusercontent.com", url: "https://shopee.co.th" },
+      { fullWidth: false, platform: "Shopee", tagClass: "tag-shopee", title: "หมวดของใช้ในบ้าน", desc: "จัดระเบียบ ครัวเรือน", iconUrl: "https://githubusercontent.com", url: "https://shopee.co.th" },
+      { fullWidth: false, platform: "Shopee", tagClass: "tag-shopee", title: "หมวดแกดเจ็ต & ไอที", desc: "สายชาร์จ หูฟัง ขาตั้ง", iconUrl: "https://githubusercontent.com", url: "https://shopee.co.th" },
+      { fullWidth: false, platform: "Thaimart", tagClass: "tag-thaimart", title: "โปรเด็ด Thaimart", desc: "สินค้าราคาประหยัด ส่งไว", iconUrl: "https://githubusercontent.com", url: "https://thaimart.co.th" }
     ];
     const SAMPLE_PRODUCTS = [
       { name: "สว่านไร้สาย 21V พร้อมแบตเตอรี่ 2 ก้อน อุปกรณ์ครบชุด", category: "เครื่องมือช่าง", original_price: 1290, sale_price: 590, discount_badge: "-54%", platform: "Shopee", image_url: "https://unsplash.com", affiliate_url: "https://shopee.co.th" },
@@ -123,14 +120,13 @@
       { name: "หูฟังบลูทูธไร้สาย ตัดเสียงรบกวน เบสแน่น กันน้ำ IPX5", category: "แกดเจ็ต & ไอที", original_price: 890, sale_price: 349, discount_badge: "-60%", platform: "Thaimart", image_url: "https://unsplash.com", affiliate_url: "https://thaimart.co.th" },
       { name: "ชุดกล่องเก็บอาหารสุญญากาศ 10 ชิ้น เข้าไมโครเวฟได้", category: "ของใช้ในบ้าน", original_price: 450, sale_price: 199, discount_badge: "ส่งฟรี", platform: "Shopee", image_url: "https://unsplash.com", affiliate_url: "https://shopee.co.th" }
     ];
-    document.getElementById('storeName').textContent = STORE_CONFIG.name;
-    document.getElementById('storeAvatar').textContent = STORE_CONFIG.avatarEmoji;
+    document.getElementById('heroBannerImg').src = STORE_CONFIG.BANNER_IMAGE;
 
     document.getElementById('bentoContainer').innerHTML = BENTO_LINKS.map(item => `
       <a href="${item.url}" target="_blank" rel="noopener noreferrer" class="bento-card ${item.fullWidth ? 'bento-full' : ''}">
-        ${!item.fullWidth ? `<div class="bento-icon-3d">${item.icon}</div>` : ''}
+        ${!item.fullWidth ? `<img src="${item.iconUrl}" class="bento-icon-3d" alt="${item.title}">` : ''}
         <div><span class="bento-tag ${item.tagClass}">${item.platform}</span><div class="bento-title">${item.title}</div><div class="bento-desc">${item.desc}</div></div>
-        ${item.fullWidth ? `<div class="bento-icon-3d">${item.icon}</div>` : ''}
+        ${item.fullWidth ? `<img src="${item.iconUrl}" class="bento-icon-3d" alt="${item.title}">` : ''}
       </a>`).join('');
 
     let totalSeconds = 4 * 3600 + 35 * 60;
