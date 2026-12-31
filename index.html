@@ -125,6 +125,17 @@
 
     const TIKTOK_LINK = "https://vt.tiktok.com/ZS9maFHW7eyCG-iQS9d/";
     const SHOPEE_LINK = "https://collshp.com/c.sayompoo143?share_channel_code=6&view=storefront";
+    const TRACKER_URL = "https://script.google.com/macros/s/AKfycby6xCvHoNleIVtTTHYTdWIXOFdxYBDOE9cXo-UpOiE52pbf6iYW3Yem-0ab89LYdUfH/exec";
+
+    function trackClick(itemName, platform) {
+      if (!TRACKER_URL || TRACKER_URL.includes("วางลิงก์")) return;
+      const device = /Mobi|Android/i.test(navigator.userAgent) ? "Mobile" : "Desktop";
+      fetch(TRACKER_URL, {
+        method: "POST",
+        mode: "no-cors",
+        body: JSON.stringify({ item: itemName, platform: platform, device: device })
+      });
+    }
 
     const BENTO_LINKS = [
       { fullWidth: true, platform: "TikTok", tagClass: "tag-tiktok", title: "รวมสินค้าติดเทรนด์ TikTok Showcase", desc: "กดค้นหาสินค้าในร้านได้เลย อัปเดตทุกวัน", iconKey: "tiktok", url: TIKTOK_LINK },
@@ -177,11 +188,12 @@
     });
     document.getElementById('heroBannerImg').src = STORE_CONFIG.BANNER_IMAGE;
     document.getElementById('bentoContainer').innerHTML = BENTO_LINKS.map(item => `
-      <a href="${item.url}" target="_blank" rel="noopener noreferrer" class="bento-card reveal ${item.fullWidth ? 'bento-full' : ''}">
+      <a href="${item.url}" target="_blank" rel="noopener noreferrer" onclick="trackClick('${item.title}', '${item.platform}')" class="bento-card reveal ${item.fullWidth ? 'bento-full' : ''}">
         ${!item.fullWidth ? `<div class="icon-box-3d" style="margin-bottom:10px;">${SVG_ICONS[item.iconKey]}</div>` : ''}
         <div><span class="bento-tag ${item.tagClass}">${item.platform}</span><div class="bento-title">${item.title}</div><div class="bento-desc">${item.desc}</div></div>
         ${item.fullWidth ? `<div class="icon-box-3d" style="width:54px; height:54px; margin-left:10px;">${SVG_ICONS[item.iconKey]}</div>` : ''}
       </a>`).join('');
+
 
     let totalSeconds = 4 * 3600 + 35 * 60;
     setInterval(() => {
@@ -201,7 +213,7 @@
       initEffects();
     }
 
-        function renderProducts() {
+      function renderProducts() {
       const kw = document.getElementById('searchInput').value.toLowerCase().trim();
       const grid = document.getElementById('productGrid');
       const filtered = allProducts.filter(p => (activeCategory === 'all' || p.category === activeCategory) && (!kw || p.name.toLowerCase().includes(kw)));
@@ -209,8 +221,8 @@
         grid.innerHTML = `<div class="empty-state" style="background:rgba(255,255,255,0.85); border-radius:20px; padding:20px;">
           <div style="margin-bottom:12px; color:#1e293b; font-weight:600;">ไม่พบ "${kw}" ในรายการแนะนำ</div>
           <div style="display:flex; gap:8px; justify-content:center;">
-            <a href="${SHOPEE_LINK}" target="_blank" class="buy-btn btn-Shopee" style="width:auto; padding:8px 16px;">ไปค้นหาใน Shopee</a>
-            <a href="${TIKTOK_LINK}" target="_blank" class="buy-btn btn-TikTok" style="width:auto; padding:8px 16px;">ไปค้นหาใน TikTok</a>
+            <a href="${SHOPEE_LINK}" target="_blank" onclick="trackClick('ค้นหา: ${kw}', 'Shopee')" class="buy-btn btn-Shopee" style="width:auto; padding:8px 16px;">ไปค้นหาใน Shopee</a>
+            <a href="${TIKTOK_LINK}" target="_blank" onclick="trackClick('ค้นหา: ${kw}', 'TikTok')" class="buy-btn btn-TikTok" style="width:auto; padding:8px 16px;">ไปค้นหาใน TikTok</a>
           </div>
         </div>`;
         return;
@@ -218,10 +230,12 @@
       grid.innerHTML = filtered.map(p => {
         const orig = Number(p.original_price), sale = Number(p.sale_price), hasDisc = orig > sale && sale > 0;
         const badge = p.discount_badge || (hasDisc ? `-${Math.round(((orig - sale) / orig) * 100)}%` : ''), plat = p.platform || 'Shopee';
-        return `<div class="product-card reveal">${badge ? `<div class="discount-badge">${badge}</div>` : ''}<div class="product-img-wrap"><img src="${p.image_url}" alt="${p.name}" loading="lazy"></div><div class="product-info"><div class="product-title">${p.name}</div><div><div class="price-row">${hasDisc ? `<span class="old-price">฿${orig.toLocaleString()}</span>` : ''}<span class="sale-price">฿${sale.toLocaleString()}</span></div><a href="${p.affiliate_url}" target="_blank" rel="noopener noreferrer" class="buy-btn magnetic-btn btn-${plat}">ซื้อเลย (${plat})</a></div></div></div>`;
+        const safeName = p.name.replace(/'/g, "");
+        return `<div class="product-card reveal">${badge ? `<div class="discount-badge">${badge}</div>` : ''}<div class="product-img-wrap"><img src="${p.image_url}" alt="${p.name}" loading="lazy"></div><div class="product-info"><div class="product-title">${p.name}</div><div><div class="price-row">${hasDisc ? `<span class="old-price">฿${orig.toLocaleString()}</span>` : ''}<span class="sale-price">฿${sale.toLocaleString()}</span></div><a href="${p.affiliate_url}" target="_blank" rel="noopener noreferrer" onclick="trackClick('${safeName}', '${plat}')" class="buy-btn magnetic-btn btn-${plat}">ซื้อเลย (${plat})</a></div></div></div>`;
       }).join('');
       initEffects();
     }
+
 
 
     document.getElementById('searchInput').addEventListener('input', renderProducts);
