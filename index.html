@@ -205,7 +205,7 @@
     }, 1000);
 
             function makeImg(bg1, bg2, label) {
-      return `data:image/svg+xml;utf8,` + encodeURIComponent(`<svg xmlns="http://w3.org" width="400" height="400"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${bg1}"/><stop offset="100%" stop-color="${bg2}"/></linearGradient></defs><rect width="400" height="400" fill="url(#g)"/><circle cx="200" cy="175" r="75" fill="rgba(255,255,255,0.28)"/><text x="200" y="195" font-size="68" text-anchor="middle" fill="#fff">🛍️</text><text x="200" y="310" font-family="sans-serif" font-size="24" font-weight="bold" text-anchor="middle" fill="#fff">${label}</text></svg>`);
+      return `data:image/svg+xml;utf8,` + encodeURIComponent(`<svg xmlns="http://w3.org"/2000/svg width="400" height="400"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${bg1}"/><stop offset="100%" stop-color="${bg2}"/></linearGradient></defs><rect width="400" height="400" fill="url(#g)"/><circle cx="200" cy="175" r="75" fill="rgba(255,255,255,0.28)"/><text x="200" y="195" font-size="68" text-anchor="middle" fill="#fff">🛍️</text><text x="200" y="310" font-family="sans-serif" font-size="24" font-weight="bold" text-anchor="middle" fill="#fff">${label}</text></svg>`);
     }
 
     let allProducts = [], activeCategory = 'all';
