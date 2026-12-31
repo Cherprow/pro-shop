@@ -136,12 +136,19 @@
       { fullWidth: true, platform: "Thaimart", tagClass: "tag-thaimart", title: "โปรเด็ด Thaimart รวมของใช้ราคาประหยัด", desc: "คัดของดี ส่งไว ราคาคุ้มค่า", iconKey: "gift", url: "https://thaimart.co.th" }
     ];
 
-    const SAMPLE_PRODUCTS = [
-      { name: "สว่านไร้สาย 21V พร้อมแบตเตอรี่ 2 ก้อน อุปกรณ์ครบชุด", category: "เครื่องมือช่าง", original_price: 1290, sale_price: 590, discount_badge: "-54%", platform: "Shopee", image_url: "https://unsplash.com", affiliate_url: "https://collshp.com" },
-      { name: "หม้อทอดไร้น้ำมัน มินิมอล ขนาด 4 ลิตร ตั้งเวลาได้", category: "ของใช้ในบ้าน", original_price: 1590, sale_price: 879, discount_badge: "-45%", platform: "TikTok", image_url: "https://unsplash.com", affiliate_url: "https://tiktok.com" },
+        const SAMPLE_PRODUCTS = [
+      { name: "สว่านไร้สาย 21V พร้อมแบตเตอรี่ 2 ก้อน อุปกรณ์ครบชุด", category: "เครื่องมือช่าง", original_price: 1290, sale_price: 590, discount_badge: "-54%", platform: "Shopee", image_url: "https://unsplash.com", affiliate_url: SHOPEE_LINK },
+      { name: "หม้อทอดไร้น้ำมัน มินิมอล ขนาด 4 ลิตร ตั้งเวลาได้", category: "ของใช้ในบ้าน", original_price: 1590, sale_price: 879, discount_badge: "-45%", platform: "TikTok", image_url: "https://unsplash.com", affiliate_url: TIKTOK_LINK },
       { name: "หูฟังบลูทูธไร้สาย ตัดเสียงรบกวน เบสแน่น กันน้ำ IPX5", category: "แกดเจ็ต & ไอที", original_price: 890, sale_price: 349, discount_badge: "-60%", platform: "Thaimart", image_url: "https://unsplash.com", affiliate_url: "https://thaimart.co.th" },
-      { name: "ชุดกล่องเก็บอาหารสุญญากาศ 10 ชิ้น เข้าไมโครเวฟได้", category: "ของใช้ในบ้าน", original_price: 450, sale_price: 199, discount_badge: "ส่งฟรี", platform: "Shopee", image_url: "https://unsplash.com", affiliate_url: "https://collshp.com" }
+      { name: "ชุดกล่องเก็บอาหารสุญญากาศ 10 ชิ้น เข้าไมโครเวฟได้", category: "ของใช้ในบ้าน", original_price: 450, sale_price: 199, discount_badge: "ส่งฟรี", platform: "Shopee", image_url: "https://unsplash.com", affiliate_url: SHOPEE_LINK },
+      { name: "ชุดบล็อกประแจ 46 ชิ้น เหล็กโครมวานาเดียมอย่างดี", category: "เครื่องมือช่าง", original_price: 690, sale_price: 289, discount_badge: "-58%", platform: "Shopee", image_url: "https://unsplash.com", affiliate_url: SHOPEE_LINK },
+      { name: "พาวเวอร์แบงค์ 20000mAh ชาร์จเร็ว PD 22.5W มีสายในตัว", category: "แกดเจ็ต & ไอที", original_price: 990, sale_price: 429, discount_badge: "-56%", platform: "TikTok", image_url: "https://unsplash.com", affiliate_url: TIKTOK_LINK },
+      { name: "กระเป๋าสะพายข้างแฟชั่น กันน้ำ สไตล์มินิมอล", category: "แฟชั่น & ความงาม", original_price: 590, sale_price: 219, discount_badge: "ขายดี", platform: "TikTok", image_url: "https://unsplash.com", affiliate_url: TIKTOK_LINK },
+      { name: "เซรั่มวิตามินซีเข้มข้น บำรุงผิวกระจ่างใส ลดจุดด่างดำ", category: "แฟชั่น & ความงาม", original_price: 750, sale_price: 299, discount_badge: "-60%", platform: "Shopee", image_url: "https://unsplash.com", affiliate_url: SHOPEE_LINK },
+      { name: "เครื่องดูดฝุ่นไร้สายในรถ แรงดูดสูง พกพาสะดวก", category: "อุปกรณ์รถยนต์", original_price: 850, sale_price: 359, discount_badge: "-57%", platform: "Thaimart", image_url: "https://unsplash.com", affiliate_url: "https://thaimart.co.th" },
+      { name: "ที่วางมือถือในรถยนต์ ระบบล็อกอัตโนมัติ หมุนได้ 360 องศา", category: "อุปกรณ์รถยนต์", original_price: 320, sale_price: 129, discount_badge: "ส่งฟรี", platform: "Shopee", image_url: "https://unsplash.com", affiliate_url: SHOPEE_LINK }
     ];
+
 
     function initEffects() {
       document.querySelectorAll('.reveal').forEach((el, i) => {
@@ -194,11 +201,20 @@
       initEffects();
     }
 
-    function renderProducts() {
+        function renderProducts() {
       const kw = document.getElementById('searchInput').value.toLowerCase().trim();
       const grid = document.getElementById('productGrid');
       const filtered = allProducts.filter(p => (activeCategory === 'all' || p.category === activeCategory) && (!kw || p.name.toLowerCase().includes(kw)));
-      if (!filtered.length) { grid.innerHTML = `<div class="empty-state">ไม่พบสินค้าที่ค้นหา ลองเลือกหมวดอื่นครับ</div>`; return; }
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="empty-state" style="background:rgba(255,255,255,0.85); border-radius:20px; padding:20px;">
+          <div style="margin-bottom:12px; color:#1e293b; font-weight:600;">ไม่พบ "${kw}" ในรายการแนะนำ</div>
+          <div style="display:flex; gap:8px; justify-content:center;">
+            <a href="${SHOPEE_LINK}" target="_blank" class="buy-btn btn-Shopee" style="width:auto; padding:8px 16px;">ไปค้นหาใน Shopee</a>
+            <a href="${TIKTOK_LINK}" target="_blank" class="buy-btn btn-TikTok" style="width:auto; padding:8px 16px;">ไปค้นหาใน TikTok</a>
+          </div>
+        </div>`;
+        return;
+      }
       grid.innerHTML = filtered.map(p => {
         const orig = Number(p.original_price), sale = Number(p.sale_price), hasDisc = orig > sale && sale > 0;
         const badge = p.discount_badge || (hasDisc ? `-${Math.round(((orig - sale) / orig) * 100)}%` : ''), plat = p.platform || 'Shopee';
@@ -206,6 +222,7 @@
       }).join('');
       initEffects();
     }
+
 
     document.getElementById('searchInput').addEventListener('input', renderProducts);
     renderCategories(); renderProducts();
