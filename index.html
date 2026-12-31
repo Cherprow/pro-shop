@@ -204,7 +204,11 @@
       document.getElementById('seconds').textContent = String(totalSeconds % 60).padStart(2, '0');
     }, 1000);
 
-        let allProducts = [], activeCategory = 'all';
+            function makeImg(bg1, bg2, label) {
+      return `data:image/svg+xml;utf8,` + encodeURIComponent(`<svg xmlns="http://w3.org" width="400" height="400"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${bg1}"/><stop offset="100%" stop-color="${bg2}"/></linearGradient></defs><rect width="400" height="400" fill="url(#g)"/><circle cx="200" cy="175" r="75" fill="rgba(255,255,255,0.28)"/><text x="200" y="195" font-size="68" text-anchor="middle" fill="#fff">🛍️</text><text x="200" y="310" font-family="sans-serif" font-size="24" font-weight="bold" text-anchor="middle" fill="#fff">${label}</text></svg>`);
+    }
+
+    let allProducts = [], activeCategory = 'all';
 
     function parseCSV(text) {
       const lines = text.split('\n').filter(l => l.trim() !== '');
@@ -216,6 +220,38 @@
         headers.forEach((h, i) => obj[h] = (vals[i] || '').replace(/^"|"$/g, '').trim());
         return obj;
       });
+    }
+
+    function renderCategories() {
+      const cats = ['all', ...new Set(allProducts.map(p => p.category).filter(Boolean))];
+      const bar = document.getElementById('categoryBar');
+      bar.innerHTML = cats.map(c => `<button class="cat-pill magnetic-btn ${c === activeCategory ? 'active' : ''}" data-cat="${c}">${c === 'all' ? 'ทั้งหมด' : c}</button>`).join('');
+      bar.querySelectorAll('.cat-pill').forEach(btn => btn.addEventListener('click', () => { activeCategory = btn.dataset.cat; renderCategories(); renderProducts(); }));
+      initEffects();
+    }
+
+    function renderProducts() {
+      const kw = document.getElementById('searchInput').value.toLowerCase().trim();
+      const grid = document.getElementById('productGrid');
+      const filtered = allProducts.filter(p => (activeCategory === 'all' || p.category === activeCategory) && (!kw || (p.name && p.name.toLowerCase().includes(kw))));
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="empty-state" style="background:rgba(255,255,255,0.85); border-radius:20px; padding:20px;">
+          <div style="margin-bottom:12px; color:#1e293b; font-weight:600;">ไม่พบ "${kw}" ในรายการแนะนำ</div>
+          <div style="display:flex; gap:8px; justify-content:center;">
+            <a href="${SHOPEE_LINK}" target="_blank" onclick="trackClick('ค้นหา: ${kw}', 'Shopee')" class="buy-btn btn-Shopee" style="width:auto; padding:8px 16px;">ไปค้นหาใน Shopee</a>
+            <a href="${TIKTOK_LINK}" target="_blank" onclick="trackClick('ค้นหา: ${kw}', 'TikTok')" class="buy-btn btn-TikTok" style="width:auto; padding:8px 16px;">ไปค้นหาใน TikTok</a>
+          </div>
+        </div>`;
+        return;
+      }
+      grid.innerHTML = filtered.map(p => {
+        const orig = Number(p.original_price), sale = Number(p.sale_price), hasDisc = orig > sale && sale > 0;
+        const badge = p.discount_badge || (hasDisc ? `-${Math.round(((orig - sale) / orig) * 100)}%` : ''), plat = p.platform || 'Shopee';
+        const safeName = (p.name || 'สินค้า').replace(/'/g, "");
+        const imgSrc = (p.image_url && p.image_url.length > 25) ? p.image_url : makeImg("#fb923c", "#ea580c", safeName.slice(0, 14));
+        return `<div class="product-card reveal">${badge ? `<div class="discount-badge">${badge}</div>` : ''}<div class="product-img-wrap"><img src="${imgSrc}" alt="${safeName}" loading="lazy"></div><div class="product-info"><div class="product-title">${safeName}</div><div><div class="price-row">${hasDisc ? `<span class="old-price">฿${orig.toLocaleString()}</span>` : ''}<span class="sale-price">฿${sale ? sale.toLocaleString() : p.sale_price}</span></div><a href="${p.affiliate_url}" target="_blank" rel="noopener noreferrer" onclick="trackClick('${safeName}', '${plat}')" class="buy-btn magnetic-btn btn-${plat}">ซื้อเลย (${plat})</a></div></div></div>`;
+      }).join('');
+      initEffects();
     }
 
     async function loadProducts() {
@@ -231,8 +267,9 @@
       renderCategories();
       renderProducts();
     }
+
+    document.getElementById('searchInput').addEventListener('input', renderProducts);
     loadProducts();
   </script>
 </body>
 </html>
-
