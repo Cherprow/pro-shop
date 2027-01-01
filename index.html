@@ -72,6 +72,15 @@
     <div class="flex gap-2 overflow-x-auto pb-2.5 mb-3 no-scrollbar" id="categoryBar">
       <button class="cat-pill active bg-white/85 border border-white text-slate-500 px-3.5 py-1.5 rounded-full text-xs whitespace-nowrap" data-cat="all">ทั้งหมด</button>
     </div>
+        <!-- แถบเรียงลำดับราคาและส่วนลด -->
+    <div class="flex items-center gap-1.5 overflow-x-auto pb-3 mb-2 no-scrollbar text-[11px]" id="sortBar">
+      <span class="text-slate-500 font-medium shrink-0 mr-1">เรียงตาม:</span>
+      <button onclick="setSort('default', this)" class="sort-pill bg-slate-800 text-white px-3 py-1 rounded-full font-semibold shrink-0 transition">แนะนำ</button>
+      <button onclick="setSort('discount', this)" class="sort-pill bg-white/85 border border-white text-slate-600 px-3 py-1 rounded-full shrink-0 transition">🔥 ลดเยอะสุด %</button>
+      <button onclick="setSort('price-asc', this)" class="sort-pill bg-white/85 border border-white text-slate-600 px-3 py-1 rounded-full shrink-0 transition">💰 ราคาต่ำ → สูง</button>
+      <button onclick="setSort('price-desc', this)" class="sort-pill bg-white/85 border border-white text-slate-600 px-3 py-1 rounded-full shrink-0 transition">💎 ราคาสูง → ต่ำ</button>
+    </div>
+
 
     <!-- ตารางการ์ดสินค้า (แสดง Skeleton ระหว่างโหลด) -->
     <section class="grid grid-cols-2 gap-3" id="productGrid">
