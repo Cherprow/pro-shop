@@ -80,12 +80,12 @@
       <i data-lucide="flame" class="w-4 h-4 text-orange-500 fill-orange-500"></i>
       <span>สินค้าขายดีบอกต่อ</span>
     </div>
-       <div class="flex gap-2 overflow-x-auto -mx-3.5 px-3.5 pb-2.5 mb-3 no-scrollbar" id="categoryBar">
+       <div class="flex flex-wrap gap-2 pb-2.5 mb-3" id="categoryBar">
       <button class="cat-pill active bg-white/85 border border-white text-slate-500 px-3.5 py-1.5 rounded-full text-xs whitespace-nowrap" data-cat="all">ทั้งหมด</button>
     </div>
 
     <!-- แถบเรียงลำดับราคาและส่วนลด -->
-    <div class="flex items-center gap-1.5 overflow-x-auto -mx-3.5 px-3.5 pb-3 mb-2 no-scrollbar text-[11px]" id="sortBar">
+    <div class="flex flex-wrap items-center gap-1.5 pb-3 mb-2 text-[11px]" id="sortBar">
       <span class="text-slate-500 font-medium shrink-0 mr-1">เรียงตาม:</span>
       <button onclick="setSort('default', this)" class="sort-pill bg-slate-800 text-white px-3 py-1 rounded-full font-semibold shrink-0 transition">แนะนำ</button>
       <button onclick="setSort('discount', this)" class="sort-pill bg-white/85 border border-white text-slate-600 px-3 py-1 rounded-full shrink-0 transition">🔥 ลดเยอะสุด %</button>
