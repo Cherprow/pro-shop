@@ -193,15 +193,39 @@
       modal.classList.remove('hidden'); modal.classList.add('flex');
     }
     function closeQV() { const m = document.getElementById('qvModal'); m.classList.add('hidden'); m.classList.remove('flex'); }
-    function renderProducts() {
+        let currentSort = 'default', visibleLimit = 10;
+
+    function setSort(type, btn) {
+      currentSort = type; visibleLimit = 10;
+      document.querySelectorAll('.sort-pill').forEach(b => { b.className = 'sort-pill bg-white/85 border border-white text-slate-600 px-3 py-1 rounded-full shrink-0 transition'; });
+      btn.className = 'sort-pill bg-slate-800 text-white px-3 py-1 rounded-full font-semibold shrink-0 transition';
+      renderProducts();
+    }
+
+    function loadMoreItems() { visibleLimit += 10; renderProducts(true); }
+
+    function renderProducts(keepLimit = false) {
+      if (!keepLimit) visibleLimit = 10;
       const kw = document.getElementById('searchInput').value.toLowerCase().trim();
-      const grid = document.getElementById('productGrid');
-      const filtered = allProducts.filter(p => (activeCategory === 'all' || p.category === activeCategory) && (!kw || (p.name && p.name.toLowerCase().includes(kw))));
+      const grid = document.getElementById('productGrid'), moreWrap = document.getElementById('loadMoreWrap');
+      let filtered = allProducts.filter(p => (activeCategory === 'all' || p.category === activeCategory) && (!kw || (p.name && p.name.toLowerCase().includes(kw))));
+      if (currentSort === 'price-asc') filtered.sort((a, b) => Number(a.sale_price || 0) - Number(b.sale_price || 0));
+      else if (currentSort === 'price-desc') filtered.sort((a, b) => Number(b.sale_price || 0) - Number(a.sale_price || 0));
+      else if (currentSort === 'discount') {
+        const getDisc = (p) => { const o = Number(p.original_price), s = Number(p.sale_price); return (o > s && s > 0) ? ((o - s) / o) : 0; };
+        filtered.sort((a, b) => getDisc(b) - getDisc(a));
+      }
       if (!filtered.length) {
-        grid.innerHTML = `<div class="col-span-2 text-center bg-white/85 rounded-2xl p-5 text-xs text-slate-600"><div class="font-bold mb-3">ไม่พบ "${kw}" ในรายการแนะนำ</div><div class="flex gap-2 justify-center"><a href="${SHOPEE_LINK}" target="_blank" onclick="trackClick('ค้นหา: ${kw}', 'Shopee')" class="btn-Shopee text-white px-4 py-2 rounded-xl font-semibold">ค้นหาใน Shopee</a><a href="${TIKTOK_LINK}" target="_blank" onclick="trackClick('ค้นหา: ${kw}', 'TikTok')" class="btn-TikTok text-white px-4 py-2 rounded-xl font-semibold">ค้นหาใน TikTok</a></div></div>`;
+        if (moreWrap) moreWrap.classList.add('hidden');
+        grid.innerHTML = `<div class="col-span-2 text-center bg-white/85 rounded-2xl p-5 text-xs text-slate-600"><div class="font-bold mb-3">ไม่พบ "${kw}" ในรายการแนะนำ</div><div class="flex gap-2 justify-center"><a href="${SHOPEE_LINK}" target="_blank" onclick="trackClick('ค้นหา: ${kw}', 'Shopee')" class="btn-Shopee text-white px-4 py-2 rounded-xl font-semibold">ค้นหาใน Shopee</a><a href="${TIKTOK_LINK}" target="_blank" onclick="trackClick('ค้นหา: ${kw}', 'TikTok')" class="btn-TikTok text-white px-4 py-2 rounded-full font-semibold">ค้นหาใน TikTok</a></div></div>`;
         return;
       }
-      grid.innerHTML = filtered.map((p, idx) => {
+      const toShow = filtered.slice(0, visibleLimit);
+      if (moreWrap) {
+        if (filtered.length > visibleLimit) { moreWrap.classList.remove('hidden'); document.getElementById('loadMoreText').textContent = `ดูสินค้าเพิ่มเติม (เหลืออีก ${filtered.length - visibleLimit} รายการ)`; }
+        else { moreWrap.classList.add('hidden'); }
+      }
+      grid.innerHTML = toShow.map((p, idx) => {
         const orig = Number(p.original_price), sale = Number(p.sale_price), hasDisc = orig > sale && sale > 0;
         const badge = p.discount_badge || (hasDisc ? `-${Math.round(((orig - sale) / orig) * 100)}%` : '');
         const plat = (p.platform || 'Shopee').trim(), safeName = (p.name || 'สินค้า').replace(/'/g, "");
@@ -212,7 +236,6 @@
       }).join('');
       lucide.createIcons();
     }
-
     async function loadProducts() {
       try {
         const res = await fetch(STORE_CONFIG.SHEET_CSV_URL + "&t=" + Date.now());
